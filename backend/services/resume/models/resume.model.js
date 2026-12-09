@@ -1,5 +1,26 @@
 import mongoose from "mongoose";
 
+const projectSchema = new mongoose.Schema({
+    name: { type: String, default: "" },
+    techStack: { type: String, default: "" },
+    github: { type: String, default: "" },
+    description: { type: String, default: "" },
+}, { _id: false });
+
+const educationSchema = new mongoose.Schema({
+    college: { type: String, default: "" },
+    degree: { type: String, default: "" },
+    branch: { type: String, default: "" },
+    cgpa: { type: String, default: "" },
+    year: { type: String, default: "" },
+}, { _id: false });
+
+const experienceSchema = new mongoose.Schema({
+    company: { type: String, default: "" },
+    role: { type: String, default: "" },
+    duration: { type: String, default: "" },
+    description: { type: String, default: "" },
+}, { _id: false });
 
 const resumeSchema = new mongoose.Schema({
     userId: {
@@ -40,7 +61,7 @@ const resumeSchema = new mongoose.Schema({
     },
 
     education: {
-      type: [String],
+      type: [educationSchema],
       default: [],
     },
 
@@ -50,12 +71,12 @@ const resumeSchema = new mongoose.Schema({
     },
 
     projects: {
-      type: [String],
+      type: [projectSchema],
       default: [],
     },
 
     experience: {
-      type: [String],
+      type: [experienceSchema],
       default: [],
     },
 

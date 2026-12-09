@@ -8,6 +8,26 @@ import extractText from "../config/pdf.js";
 import Resume from "../models/resume.model.js";
 import fs from "fs/promises"
 
+const textValue = (...values) => {
+    const value = values.find((item) => item !== undefined && item !== null)
+    if(Array.isArray(value)){
+        return value.map((item) => String(item)).join(", ")
+    }
+    return value === undefined ? "" : String(value)
+}
+
+const normalizeEntries = (entries, field, mapper) => {
+    if(!Array.isArray(entries)){
+        throw new Error(`Resume analyzer returned invalid ${field}`)
+    }
+    return entries.map((entry, index) => {
+        if(!entry || typeof entry !== "object" || Array.isArray(entry)){
+            throw new Error(`Resume analyzer returned invalid ${field} entry at index ${index}`)
+        }
+        return mapper(entry)
+    })
+}
+
 
 export const uploadResume = async (req,res) => {
     const file = req.file;
@@ -38,9 +58,37 @@ export const uploadResume = async (req,res) => {
             throw new Error("Resume analyzer returned an invalid response")
         }
         const resumeData = JSON.parse(responseText.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""))
+        if(!resumeData || typeof resumeData !== "object" || Array.isArray(resumeData)){
+            throw new Error("Resume analyzer returned invalid resume data")
+        }
         if(typeof resumeData.score !== "number" || !Number.isFinite(resumeData.score)){
             throw new Error("Resume analyzer did not return a valid score")
         }
+
+        resumeData.projects = normalizeEntries(resumeData.projects, "projects", (project) => ({
+            name: textValue(project.name, project.title),
+            techStack: textValue(project.techStack, project.technologies),
+            github: textValue(project.github, project.githubUrl, project.url),
+            description: textValue(project.description),
+        }))
+        resumeData.education = normalizeEntries(resumeData.education, "education", (education) => ({
+            college: textValue(education.college, education.institution, education.school),
+            degree: textValue(education.degree),
+            branch: textValue(education.branch, education.field, education.major),
+            cgpa: textValue(education.cgpa, education.gpa),
+            year: textValue(education.year, education.graduationYear, education.duration),
+        }))
+        resumeData.experience = normalizeEntries(resumeData.experience, "experience", (experience) => ({
+            company: textValue(experience.company, experience.organization),
+            role: textValue(experience.role, experience.title),
+            duration: textValue(experience.duration),
+            description: textValue(
+                experience.description,
+                Array.isArray(experience.responsibilities)
+                    ? experience.responsibilities.join("\n")
+                    : experience.responsibilities
+            ),
+        }))
 
         let resume = await Resume.findOne({userId})
 

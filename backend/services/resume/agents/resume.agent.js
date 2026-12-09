@@ -15,9 +15,9 @@ Extract the following information:
 - Phone Number
 - Professional Summary
 - Technical Skills
-- Projects
-- Education
-- Experience
+- Projects as objects with name, techStack, github, and description
+- Education as objects with college, degree, branch, cgpa, and year
+- Experience as objects with company, role, duration, and description
 - Strengths
 - Weaknesses
 - Missing Skills
@@ -41,9 +41,9 @@ Response Format:
   "phone":"",
   "summary":"",
   "skills":[],
-  "projects":[],
-  "education":[],
-  "experience":[],
+  "projects":[{"name":"","techStack":"","github":"","description":""}],
+  "education":[{"college":"","degree":"","branch":"","cgpa":"","year":""}],
+  "experience":[{"company":"","role":"","duration":"","description":""}],
   "strengths":[],
   "weaknesses":[],
   "missingSkills":[],

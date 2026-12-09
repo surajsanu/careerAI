@@ -98,7 +98,7 @@ function Step1setup({ user, setUser }) {
                             <span className='text-xs text-zinc-300'>Back</span>
                         </div>
                         <h2 className='mt-4 text-xl sm:text-2xl font-bold text-white leading-snug'>
-                            WelCome back,<br />
+                            Welcome back,<br />
                             {user?.name}
                         </h2>
 
