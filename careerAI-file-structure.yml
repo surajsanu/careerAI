@@ -1,0 +1,190 @@
+project:
+  name: careerAI
+
+  structure: |
+    careerAI/
+    |-- .github/
+    |   `-- workflows/
+    |       `-- build-and-push.yml
+    |-- backend/
+    |   |-- docker-compose.yml
+    |   |-- package.json
+    |   |-- package-lock.json
+    |   |-- gateway/
+    |   |   |-- Dockerfile
+    |   |   |-- index.js
+    |   |   |-- package.json
+    |   |   |-- package-lock.json
+    |   |   |-- controllers/
+    |   |   |   `-- user.controller.js
+    |   |   |-- middleware/
+    |   |   |   `-- isAuth.js
+    |   |   `-- utils/
+    |   |       `-- proxyWithHeaders.js
+    |   |-- services/
+    |   |   |-- auth/
+    |   |   |   |-- Dockerfile
+    |   |   |   |-- index.js
+    |   |   |   |-- package.json
+    |   |   |   |-- package-lock.json
+    |   |   |   |-- serviceAccountKey.json
+    |   |   |   |-- configs/
+    |   |   |   |   |-- db.js
+    |   |   |   |   `-- firebase.js
+    |   |   |   |-- controllers/
+    |   |   |   |   `-- auth.controller.js
+    |   |   |   |-- model/
+    |   |   |   |   `-- user.model.js
+    |   |   |   `-- routes/
+    |   |   |       `-- auth.route.js
+    |   |   |-- billing/
+    |   |   |   |-- Dockerfile
+    |   |   |   |-- index.js
+    |   |   |   |-- package.json
+    |   |   |   |-- package-lock.json
+    |   |   |   |-- configs/
+    |   |   |   |   |-- db.js
+    |   |   |   |   `-- razorpay.js
+    |   |   |   |-- controllers/
+    |   |   |   |   `-- billing.controller.js
+    |   |   |   |-- models/
+    |   |   |   |   `-- billing.model.js
+    |   |   |   `-- routes/
+    |   |   |       `-- billing.route.js
+    |   |   |-- interview/
+    |   |   |   |-- Dockerfile
+    |   |   |   |-- index.js
+    |   |   |   |-- package.json
+    |   |   |   |-- package-lock.json
+    |   |   |   |-- agents/
+    |   |   |   |   |-- feedback.agent.js
+    |   |   |   |   |-- interview.agent.js
+    |   |   |   |   `-- summary.agent.js
+    |   |   |   |-- config/
+    |   |   |   |   |-- db.js
+    |   |   |   |   `-- llm.js
+    |   |   |   |-- controllers/
+    |   |   |   |   `-- interview.controller.js
+    |   |   |   |-- graph/
+    |   |   |   |   |-- graph.js
+    |   |   |   |   |-- nodes.js
+    |   |   |   |   `-- state.js
+    |   |   |   |-- models/
+    |   |   |   |   `-- interview.model.js
+    |   |   |   |-- prompts/
+    |   |   |   |   |-- feedbackPrompt.js
+    |   |   |   |   |-- hrInterviewPrompt.js
+    |   |   |   |   |-- summaryPrompt.js
+    |   |   |   |   `-- technicalInterviewPrompt.js
+    |   |   |   `-- routes/
+    |   |   |       `-- interview.route.js
+    |   |   |-- resume/
+    |   |   |   |-- Dockerfile
+    |   |   |   |-- index.js
+    |   |   |   |-- package.json
+    |   |   |   |-- package-lock.json
+    |   |   |   |-- agents/
+    |   |   |   |   `-- resume.agent.js
+    |   |   |   |-- config/
+    |   |   |   |   |-- db.js
+    |   |   |   |   |-- llm.js
+    |   |   |   |   `-- pdf.js
+    |   |   |   |-- controllers/
+    |   |   |   |   `-- resume.controller.js
+    |   |   |   |-- middleware/
+    |   |   |   |   `-- multer.js
+    |   |   |   |-- models/
+    |   |   |   |   `-- resume.model.js
+    |   |   |   |-- routes/
+    |   |   |   |   `-- resume.route.js
+    |   |   |   `-- uploads/
+    |   |   `-- roadmap/
+    |   |       |-- Dockerfile
+    |   |       |-- index.js
+    |   |       |-- package.json
+    |   |       |-- package-lock.json
+    |   |       |-- agents/
+    |   |       |   |-- resource.agent.js
+    |   |       |   `-- roadmap.agent.js
+    |   |       |-- configs/
+    |   |       |   |-- db.js
+    |   |       |   |-- llm.js
+    |   |       |   |-- roadmap.prompt.js
+    |   |       |   `-- youtube.js
+    |   |       |-- controllers/
+    |   |       |   `-- roadmap.controller.js
+    |   |       |-- graph/
+    |   |       |   |-- roadmap.graph.js
+    |   |       |   `-- roadmap.state.js
+    |   |       |-- models/
+    |   |       |   `-- roadmap.model.js
+    |   |       `-- routes/
+    |   |           `-- roadmap.route.js
+    |   `-- shared/
+    |       `-- redis/
+    |           `-- redis.js
+    `-- frontend/
+        |-- README.md
+        |-- eslint.config.js
+        |-- index.html
+        |-- package.json
+        |-- package-lock.json
+        |-- vite.config.js
+        |-- public/
+        |   `-- logo.png
+        `-- src/
+            |-- App.css
+            |-- App.jsx
+            |-- index.css
+            |-- main.jsx
+            |-- apis/
+            |   |-- interview.api.js
+            |   |-- resume.api.js
+            |   `-- user.api.js
+            |-- assets/
+            |   |-- female-ai.mp4
+            |   |-- image.png
+            |   `-- male-ai.mp4
+            |-- components/
+            |   |-- InterviewGraph.jsx
+            |   |-- LoginModel.jsx
+            |   |-- PricingCard.jsx
+            |   |-- Sidebar.jsx
+            |   |-- Statbox.jsx
+            |   |-- interview/
+            |   |   |-- CodeEditor.jsx
+            |   |   |-- Step1setup.jsx
+            |   |   |-- Step2interview.jsx
+            |   |   |-- Step3report.jsx
+            |   |   `-- Timer.jsx
+            |   |-- resume/
+            |   |   |-- ATSTemplate.jsx
+            |   |   |-- DownloadBtn.jsx
+            |   |   |-- initialData.js
+            |   |   |-- PreviewResume.jsx
+            |   |   `-- ResumeForm.jsx
+            |   `-- roadmap/
+            |       |-- ModuleCard.jsx
+            |       `-- RoadmapResult.jsx
+            |-- pages/
+            |   |-- Billing.jsx
+            |   |-- Dashboard.jsx
+            |   |-- Home.jsx
+            |   |-- InterviewPage.jsx
+            |   |-- InterviewReport.jsx
+            |   |-- InterviewStart.jsx
+            |   |-- ResumeBuilder.jsx
+            |   |-- Roadmap.jsx
+            |   `-- Scorer.jsx
+            |-- redux/
+            |   |-- resumeSlice.js
+            |   `-- store.js
+            `-- utils/
+                |-- axios.js
+                `-- firebase.js
+
+  excluded:
+    - node_modules
+    - dist
+    - .git
+    - environment files containing secrets

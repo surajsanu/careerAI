@@ -1,10 +1,13 @@
 
-name: Build and Push Microservices to ECR
+name: CareerAI - Build and Push Backend Images
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'backend/**'
+      - '.github/workflows/build-and-push.yml'
 
   workflow_dispatch:
 
@@ -22,47 +25,55 @@ jobs:
 
     strategy:
       fail-fast: false
+
       matrix:
         include:
-          - service: api-gateway
-            ecr_repository: api-gateway
+          - service: gateway
+            ecr_repository: gateway
 
-          - service: auth-service
-            ecr_repository: auth-service
+          - service: auth
+            ecr_repository: auth
 
-          - service: user-service
-            ecr_repository: user-service
+          - service: billing
+            ecr_repository: billing
 
-          - service: product-service
-            ecr_repository: product-service
+          - service: interview
+            ecr_repository: interview
+
+          - service: resume
+            ecr_repository: resume
+
+          - service: roadmap
+            ecr_repository: roadmap
 
     steps:
-      # 1. Get source code
+      # 1. Checkout source code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Authenticate with AWS using OIDC
+      # 2. Authenticate AWS using OIDC
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      # 3. Login to Amazon ECR
+      # 3. Login to ECR
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
       # 4. Setup Docker Buildx
-      - name: Set up Docker Buildx
+      - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       # 5. Build and push Docker image
-      - name: Build and push Docker image
+      - name: Build and push ${{ matrix.service }}
         uses: docker/build-push-action@v6
         with:
-          context: ./services/${{ matrix.service }}
-          file: ./services/${{ matrix.service }}/Dockerfile
+          context: ./backend
+          file: ./backend/${{ matrix.service == 'gateway' && 'gateway' || format('services/{0}', matrix.service) }}/Dockerfile
+
           push: true
 
           tags: |
