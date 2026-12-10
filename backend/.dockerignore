@@ -1,3 +1,32 @@
-node_modules
+# Dependencies and local build output
+**/node_modules
+**/coverage
+**/dist
+**/dist-ssr
+.cache
+.npm
+
+# Local configuration and credentials
 .env
-Dockerfile
+.env.*
+!.env.example
+services/auth/serviceAccountKey*.json
+
+# User-uploaded files
+services/resume/uploads/*
+!services/resume/uploads/.gitkeep
+
+# Version control, editor, and OS files
+.git
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+**/logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
