@@ -8,7 +8,7 @@ RUN npm install
 
 COPY ./gateway/package*json ./gateway/
 
-RUN npm install
+RUN npm install --prefix ./gateway
 
 COPY gateway ./gateway 
 
