@@ -51,7 +51,7 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         env:
-          VITE_BACKEND_URL: https://d1yy9f0mcaayx6.cloudfront.net
+          VITE_BACKEND_URL: ${{ vars.VITE_BACKEND_URL }}
         run: npm run build
 
       - name: Deploy to S3
